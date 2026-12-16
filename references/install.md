@@ -2,9 +2,17 @@
 
 Source: https://developer.atlassian.com/cloud/acli/guides/install-acli/
 
-## macOS
+## Rules for agents
 
-### Homebrew install
+- Do not install `acli` yourself. First check if it is already installed with `acli --version`.
+- If it is not installed, show the user the command for their OS from this file and let the user run it.
+- Do not run commands that need `sudo` or administrator rights.
+- Do not download binaries with `curl`, `wget`, or `Invoke-WebRequest` and then run them. Use only a package manager that verifies the package signature.
+- If no package manager below fits the user's system, send the user to the official install guide (link above). Do not improvise an install.
+
+## macOS (Homebrew)
+
+Install:
 
 ```bash
 brew tap atlassian/homebrew-acli
@@ -12,29 +20,7 @@ brew install acli
 acli --version
 ```
 
-### Binary install (curl)
-
-Intel:
-
-```bash
-curl -LO "https://acli.atlassian.com/darwin/latest/acli_darwin_amd64/acli"
-chmod +x ./acli
-sudo mv ./acli /usr/local/bin/acli
-sudo chown root: /usr/local/bin/acli
-acli --help
-```
-
-Apple Silicon:
-
-```bash
-curl -LO "https://acli.atlassian.com/darwin/latest/acli_darwin_arm64/acli"
-chmod +x ./acli
-sudo mv ./acli /usr/local/bin/acli
-sudo chown root: /usr/local/bin/acli
-acli --help
-```
-
-### Homebrew upgrade
+Upgrade:
 
 ```bash
 brew update
@@ -44,90 +30,38 @@ acli --version
 
 ## Linux
 
+The user runs these commands. They add Atlassian's signed package repository, so the package manager verifies each package with the GPG key.
+
 ### Debian/Ubuntu (APT)
 
-```bash
-sudo apt-get install -y wget gnupg2
-sudo mkdir -p -m 755 /etc/apt/keyrings
-wget -nv -O- https://acli.atlassian.com/gpg/public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/acli-archive-keyring.gpg
-sudo chmod go+r /etc/apt/keyrings/acli-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/acli-archive-keyring.gpg] https://acli.atlassian.com/linux/deb stable main" | sudo tee /etc/apt/sources.list.d/acli.list > /dev/null
+Follow the "Install with APT" steps in the official install guide (link above) to add the signed `acli` repository. Then:
 
-sudo apt update
-sudo apt install -y acli
+```bash
+sudo apt update && sudo apt install acli
 acli --version
 ```
 
 Upgrade:
 
 ```bash
-sudo apt update
-sudo apt upgrade -y acli
-acli --version
+sudo apt update && sudo apt upgrade acli
 ```
 
 ### RHEL/CentOS (YUM)
 
+Follow the "Install with YUM" steps in the official install guide (link above) to add the signed `acli` repository. Then:
+
 ```bash
-sudo yum install -y yum-utils
-sudo yum-config-manager --add-repo https://acli.atlassian.com/linux/rpm/acli.repo
-sudo yum install -y acli
+sudo yum install acli
 acli --version
 ```
 
 Upgrade:
 
 ```bash
-sudo yum check-update
-sudo yum update -y acli
-acli --version
+sudo yum update acli
 ```
 
-### Binary install (curl)
+## Windows and other systems
 
-ARM64:
-
-```bash
-curl -LO "https://acli.atlassian.com/linux/latest/acli_linux_arm64/acli"
-chmod +x ./acli
-sudo install -o root -g root -m 0755 acli /usr/local/bin/acli
-acli --help
-```
-
-x86-64:
-
-```bash
-curl -LO "https://acli.atlassian.com/linux/latest/acli_linux_amd64/acli"
-chmod +x ./acli
-sudo install -o root -g root -m 0755 acli /usr/local/bin/acli
-acli --help
-```
-
-No root:
-
-```bash
-mkdir -p ~/.local/bin
-mv ./acli ~/.local/bin/acli
-# ensure ~/.local/bin is on PATH
-acli --help
-```
-
-## Windows
-
-PowerShell (download binary):
-
-x86-64:
-
-```powershell
-Invoke-WebRequest -Uri https://acli.atlassian.com/windows/latest/acli_windows_amd64/acli.exe -OutFile acli.exe
-.\acli.exe --help
-```
-
-ARM64:
-
-```powershell
-Invoke-WebRequest -Uri https://acli.atlassian.com/windows/latest/acli_windows_arm64/acli.exe -OutFile acli.exe
-.\acli.exe --help
-```
-
-Upgrade: re-download and replace the existing `acli.exe`.
+There is no signed package-manager install for these systems. Send the user to the official install guide (link above), and let the user download and verify the binary.

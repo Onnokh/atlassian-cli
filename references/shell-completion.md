@@ -4,76 +4,34 @@ Source: https://developer.atlassian.com/cloud/acli/guides/enable-shell-autocompl
 
 Supported shells: bash, zsh, fish, PowerShell.
 
-## Zsh
+## Rules for agents
 
-Enable compinit (if needed):
+- Enable completion only for the current shell session.
+- Do not write to shell startup files (`~/.zshrc`, `~/.bashrc`, `$PROFILE`, and so on) or to system directories such as `/etc`.
+- If the user wants completion in every session, show them the official guide (link above) and let them make the change.
 
-```bash
-echo "autoload -U compinit; compinit" >> ~/.zshrc
-```
+## Current session only
 
-Current session:
+Zsh:
 
 ```bash
 source <(acli completion zsh)
 ```
 
-Persist:
-
-Linux:
-
-```bash
-acli completion zsh > "${fpath[1]}/_acli"
-```
-
-macOS (Homebrew):
-
-```bash
-acli completion zsh > $(brew --prefix)/share/zsh/site-functions/_acli
-```
-
-## Bash
-
-Current session:
+Bash:
 
 ```bash
 source <(acli completion bash)
 ```
 
-Persist:
-
-Linux:
-
-```bash
-acli completion bash > /etc/bash_completion.d/acli
-```
-
-macOS (Homebrew):
-
-```bash
-acli completion bash > $(brew --prefix)/etc/bash_completion.d/acli
-```
-
-## Fish
-
-Current session:
+Fish:
 
 ```bash
 acli completion fish | source
 ```
 
-Persist:
-
-```bash
-acli completion fish > ~/.config/fish/completions/acli.fish
-```
-
-## PowerShell
-
-Current session:
+PowerShell:
 
 ```powershell
 acli completion powershell | Out-String | Invoke-Expression
 ```
-
-Persist: add the same line to your PowerShell profile (`$PROFILE`).
